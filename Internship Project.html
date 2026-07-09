@@ -1,0 +1,1022 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeakWatch | Breach Intelligence</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --bg: #050816;
+  --panel: rgba(8, 14, 33, 0.8);
+  --text: #f5f7ff;
+  --muted: #98a3c7;
+  --accent: #53b4ff;
+  --accent-2: #8b5cf6;
+  --danger: #ff5f7f;
+  --success: #4ade80;
+  --warning: #ffb947;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top left, #13284f, var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.bg-orb {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  filter: blur(90px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.orb-one { top: -80px; right: -40px; background: var(--accent); }
+.orb-two { bottom: -90px; left: -30px; background: var(--accent-2); }
+
+.hero, main, .footer {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 24px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; gap: 18px; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+  padding: 24px 0 44px;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  margin: 10px 0;
+}
+.subtext { color: var(--muted); line-height: 1.7; max-width: 700px; }
+
+.disclaimer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.02);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.lookup-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.lookup-form input, .filter-row select {
+  flex: 1;
+  min-width: 240px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 999px;
+  color: var(--text);
+  outline: none;
+}
+.lookup-form button {
+  border: 0;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: white;
+  font-weight: 700;
+}
+.sample-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.tag, .history-item {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.history-card {
+  margin-top: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.history-title { font-weight: 700; margin-bottom: 8px; }
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-card {
+  background: linear-gradient(145deg, rgba(17,28,61,0.95), rgba(6,10,24,0.95));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+}
+.hero-card-title { font-weight: 700; margin-bottom: 16px; }
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.metric-row > div {
+  background: rgba(255,255,255,0.05);
+  padding: 12px;
+  border-radius: 14px;
+}
+.metric-row strong { display: block; font-size: 1.2rem; }
+.metric-row span { color: var(--muted); font-size: 0.88rem; }
+.risk-meter {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.risk-label { color: var(--muted); margin-bottom: 6px; }
+.risk-value { font-weight: 800; color: var(--success); }
+.risk-subtext { color: var(--muted); margin-top: 6px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  margin: 24px 0;
+  backdrop-filter: blur(18px);
+}
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.last-search { color: var(--muted); }
+.result-area { display: grid; gap: 14px; }
+.result-card, .breach-card, .insight-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+}
+.result-card h3, .breach-card h3, .insight-card h3 { margin: 0 0 8px; }
+.result-card p, .breach-card p, .insight-card p { margin: 3px 0; color: var(--muted); }
+.result-head, .meta-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; }
+.result-badge, .severity-pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.badge-danger { background: rgba(255,95,127,0.18); color: #ff9ab2; }
+.badge-safe { background: rgba(74,222,128,0.18); color: #85efb0; }
+.badge-warning { background: rgba(255,185,71,0.16); color: #ffd38a; }
+.severity-critical { background: rgba(255,95,127,0.18); color: #ff9ab2; }
+.severity-high { background: rgba(255,185,71,0.16); color: #ffd38a; }
+.severity-medium { background: rgba(83,180,255,0.16); color: #8fd0ff; }
+.severity-low { background: rgba(74,222,128,0.16); color: #85efb0; }
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.filter-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.breach-grid, .insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.result-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.result-tags span {
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  padding: 6px 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.footer {
+  padding: 0 24px 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .panel-head { flex-direction: column; align-items: flex-start; }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">LeakWatch</div>
+        <div class="nav-links">
+          <a href="#search">Search</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#insights">Insights</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">OSINT-style breach monitoring</p>
+          <h1>Monitor digital exposure with a fuller breach-intelligence workflow.</h1>
+          <p class="subtext">
+            Search for a target, review public compromise evidence, inspect leak context, and compare
+            severity across a richer sample dataset.
+          </p>
+          <form id="lookup-form" class="lookup-form">
+            <input id="query" type="text" placeholder="Enter an email address, username, or domain" autocomplete="off" />
+            <button type="submit">Check Exposure</button>
+          </form>
+          <div id="sample-tags" class="sample-tags"></div>
+
+          <p id="disclaimer" class="disclaimer">Demo data notice: Gmail-related entries are sample/demo data only and do not represent verified real-world breaches. Use verified sources for operational decisions.</p>
+
+          <div class="history-card">
+            <div class="history-title">Recent lookups</div>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Threat intelligence snapshot</div>
+          <div class="metric-row">
+            <div>
+              <strong id="breach-count">0</strong>
+              <span>Total breach records</span>
+            </div>
+            <div>
+              <strong id="exposed-count">0</strong>
+              <span>Accounts exposed</span>
+            </div>
+          </div>
+          <div class="risk-meter">
+            <div class="risk-label">Current signal</div>
+            <div class="risk-value" id="risk-value">Low</div>
+            <div class="risk-subtext" id="risk-subtext">Multiple public incidents detected</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="search" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Lookup results</p>
+            <h2>Search output</h2>
+          </div>
+          <div id="last-search" class="last-search">No lookup performed yet.</div>
+        </div>
+        <div id="result-area" class="result-area"></div>
+      </section>
+
+      <section id="dataset" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Sample dataset</p>
+            <h2>Known breach events</h2>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <label>
+            Severity
+            <select id="severity-filter">
+              <option value="all">All severities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label>
+            Data type
+            <select id="type-filter">
+              <option value="all">All data types</option>
+              <option value="Passwords">Passwords</option>
+              <option value="Email addresses">Email addresses</option>
+              <option value="Usernames">Usernames</option>
+              <option value="Phone numbers">Phone numbers</option>
+              <option value="Session tokens">Session tokens</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="breach-grid" class="breach-grid"></div>
+      </section>
+
+      <section id="insights" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Exposure insights</p>
+            <h2>Recommended follow-up actions</h2>
+          </div>
+        </div>
+        <div id="insight-grid" class="insight-grid"></div>
+      </section>
+    </main>
+
+    <footer id="about" class="footer">
+      <p>LeakWatch is a lightweight demonstration built for local presentation and training.</p>
+    </footer>
+
+    <script>
+const breaches = [
+  {
+    name: 'CloudMail 2023',
+    domain: 'mailer.io',
+    date: '2023-08-12',
+    accounts: 1320000,
+    dataTypes: ['Email addresses', 'Passwords', 'IP addresses'],
+    severity: 'High',
+    source: 'Public forum dump',
+    summary: 'Credentials and contact details appeared in a large credential leak.',
+    recommendation: 'Rotate credentials and enable MFA for affected accounts.',
+  },
+  {
+    name: 'Northwind Exchange',
+    domain: 'northwind.net',
+    date: '2022-11-02',
+    accounts: 780000,
+    dataTypes: ['Usernames', 'Phone numbers'],
+    severity: 'Medium',
+    source: 'Partner portal scraping',
+    summary: 'A moderate incident exposed contact metadata and usernames.',
+    recommendation: 'Review account recovery settings and monitor for phishing.',
+  },
+  {
+    name: 'Acme Directory Leak',
+    domain: 'acme.com',
+    date: '2021-04-27',
+    accounts: 420000,
+    dataTypes: ['Names', 'Email addresses', 'Physical addresses'],
+    severity: 'High',
+    source: 'Directory export',
+    summary: 'Corporate directory records were exposed and linked to individuals.',
+    recommendation: 'Limit public exposure of directory records and notify affected staff.',
+  },
+  {
+    name: 'CobaltCRM Exposure',
+    domain: 'cobaltcrm.io',
+    date: '2020-01-17',
+    accounts: 214000,
+    dataTypes: ['Passwords', 'Session tokens'],
+    severity: 'Critical',
+    source: 'Credential brokerage',
+    summary: 'A highly sensitive exposure included passwords and session material.',
+    recommendation: 'Invalidate sessions and force password resets immediately.',
+  },
+  {
+    name: 'Harbor Bank Breach',
+    domain: 'harborbank.co',
+    date: '2024-02-08',
+    accounts: 960000,
+    dataTypes: ['Email addresses', 'Account IDs'],
+    severity: 'Medium',
+    source: 'Third-party API',
+    summary: 'Customer account identifiers and email addresses were exposed through an API misconfiguration.',
+    recommendation: 'Review API controls and warn affected customers.',
+  },
+  {
+    name: 'Vertex Social Leak',
+    domain: 'vertex.social',
+    date: '2019-09-14',
+    accounts: 320000,
+    dataTypes: ['Usernames', 'Passwords', 'Profile metadata'],
+    severity: 'Critical',
+    source: 'Legacy database dump',
+    summary: 'A legacy social platform leak combined credentials with profile metadata.',
+    recommendation: 'Revoke active sessions and require password rotation.',
+  },
+  {
+    name: 'Gmail Phish Cache (Demo)',
+    domain: 'gmail.com',
+    date: '2024-05-10',
+    accounts: 540000,
+    dataTypes: ['Email addresses', 'Passwords'],
+    severity: 'High',
+    source: 'Public credential dump (demo)',
+    summary: 'A large set of Gmail addresses and passwords appeared in a public credential dump (sample data for demonstration).',
+    recommendation: 'Immediately rotate affected passwords and enable multi-factor authentication (MFA).',
+  },
+  {
+    name: 'Gmail Contacts Export (Demo)',
+    domain: 'gmail.com',
+    date: '2022-07-15',
+    accounts: 1200000,
+    dataTypes: ['Email addresses', 'Contact lists'],
+    severity: 'Medium',
+    source: 'Contact export leak (demo)',
+    summary: 'Contact lists and associated Gmail addresses were exposed in an export (demo dataset).',
+    recommendation: 'Review third-party access and notify potentially impacted contacts.',
+  },
+];
+
+const sampleTargets = [
+  { label: 'demo@corp.net', query: 'demo@corp.net' },
+  { label: 'acme.com', query: 'acme.com' },
+  { label: 'admin@mailer.io', query: 'admin@mailer.io' },
+  { label: 'user@gmail.com', query: 'user@gmail.com' },
+  { label: 'gmail.com', query: 'gmail.com' },
+];
+
+const state = { severity: 'all', type: 'all' };
+const historyKey = 'leakwatch-history';
+
+const queryInput = document.getElementById('query');
+const form = document.getElementById('lookup-form');
+const resultArea = document.getElementById('result-area');
+const breachGrid = document.getElementById('breach-grid');
+const breachCount = document.getElementById('breach-count');
+const exposedCount = document.getElementById('exposed-count');
+const riskValue = document.getElementById('risk-value');
+const riskSubtext = document.getElementById('risk-subtext');
+const lastSearch = document.getElementById('last-search');
+const severityFilter = document.getElementById('severity-filter');
+const typeFilter = document.getElementById('type-filter');
+const insightGrid = document.getElementById('insight-grid');
+const sampleTags = document.getElementById('sample-tags');
+const historyList = document.getElementById('history-list');
+
+let currentQuery = '';
+
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) {
+    return dateString || 'Unknown';
+  }
+  return date.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+const domainService = {
+  emailPattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  domainPattern: /^(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/,
+  normalize(query) {
+    return String(query || '').trim().toLowerCase();
+  },
+  cleanQuery(query) {
+    const raw = this.normalize(query).replace(/^mailto:/, '');
+    try {
+      const parsed = new URL(raw.startsWith('http') ? raw : `https://${raw}`);
+      return parsed.hostname.replace(/^www\./, '');
+    } catch {
+      let value = raw.replace(/^www\./, '');
+      value = value.replace(/[/?#].*$/, '');
+      value = value.replace(/:\d+$/, '');
+      return value;
+    }
+  },
+  isEmail(query) {
+    return this.emailPattern.test(query);
+  },
+  isDomain(query) {
+    return this.domainPattern.test(query);
+  },
+  extractDomain(query) {
+    const cleaned = this.cleanQuery(query);
+    if (this.isEmail(cleaned)) {
+      return cleaned.split('@')[1];
+    }
+    return cleaned;
+  },
+  describe(query) {
+    const cleaned = this.cleanQuery(query);
+    if (this.isEmail(cleaned)) return 'Email';
+    if (this.isDomain(cleaned)) return 'Domain';
+    return 'Lookup';
+  },
+};
+
+async function resolveIpAddress(query) {
+  const domain = domainService.extractDomain(query);
+  if (!domain || !domainService.isDomain(domain)) {
+    return { domain: domain || 'Unknown', ipAddress: 'N/A', source: 'local' };
+  }
+
+  const endpoints = [
+    {
+      url: `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A`,
+      headers: { Accept: 'application/dns-json' },
+    },
+    {
+      url: `https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=A`,
+    },
+  ];
+
+  for (const endpoint of endpoints) {
+    try {
+      const response = await fetch(endpoint.url, endpoint.headers ? { headers: endpoint.headers } : undefined);
+      if (!response.ok) continue;
+
+      const data = await response.json();
+      const answer = Array.isArray(data.Answer) ? data.Answer : [];
+      const ip = answer.find((item) => item && item.type === 1)?.data || data.Answer?.[0]?.data || '';
+
+      if (ip) {
+        return { domain, ipAddress: ip, source: 'dns' };
+      }
+    } catch {
+      // Try the next resolver if the first one fails.
+    }
+  }
+
+  return { domain, ipAddress: 'Not resolved', source: 'local' };
+}
+
+const breachService = {
+  filterByType(breach, type) {
+    return type === 'all' || breach.dataTypes.includes(type);
+  },
+  search(query) {
+    const cleaned = domainService.cleanQuery(query);
+    const normalized = domainService.normalize(cleaned);
+    const lookupDomain = domainService.extractDomain(cleaned);
+    return breaches.filter((breach) => {
+      const haystack = `${breach.name} ${breach.domain} ${breach.summary} ${breach.dataTypes.join(' ')}`.toLowerCase();
+      const domainMatch = breach.domain.toLowerCase() === lookupDomain;
+      const textMatch = haystack.includes(normalized);
+      return domainMatch || textMatch;
+    });
+  },
+  getFiltered() {
+    return breaches.filter((breach) => {
+      const severityMatch = state.severity === 'all' || breach.severity === state.severity;
+      const typeMatch = this.filterByType(breach, state.type);
+      return severityMatch && typeMatch;
+    });
+  },
+};
+
+const whoisService = {
+  records: {
+    'mailer.io': {
+      registrar: 'Nimbus Registrar',
+      created: '2017-06-18',
+      expires: '2025-06-18',
+      status: 'active',
+      nameservers: ['ns1.mailer.io', 'ns2.mailer.io'],
+      email: 'privacy@mailer.io',
+    },
+    'acme.com': {
+      registrar: 'Legacy Domains Ltd.',
+      created: '2001-03-22',
+      expires: '2026-03-22',
+      status: 'active',
+      nameservers: ['ns1.acme.com', 'ns2.acme.com'],
+      email: 'hostmaster@acme.com',
+    },
+    'northwind.net': {
+      registrar: 'Northwind Registry',
+      created: '2014-09-09',
+      expires: '2027-09-09',
+      status: 'active',
+      nameservers: ['dns1.northwind.net', 'dns2.northwind.net'],
+      email: 'domain@northwind.net',
+    },
+    'vertex.social': {
+      registrar: 'Social Registrar Inc.',
+      created: '2018-05-01',
+      expires: '2025-05-01',
+      status: 'active',
+      nameservers: ['ns1.vertex.social', 'ns2.vertex.social'],
+      email: 'abuse@vertex.social',
+    },
+    'harborbank.co': {
+      registrar: 'BankDomain Agency',
+      created: '2016-02-17',
+      expires: '2028-02-17',
+      status: 'active',
+      nameservers: ['dns1.harborbank.co', 'dns2.harborbank.co'],
+      email: 'security@harborbank.co',
+    },
+  },
+  getWhois(query) {
+    const domain = domainService.extractDomain(query);
+    if (!domain || !domainService.isDomain(domain)) {
+      return {
+        domain: 'Unknown',
+        registrar: 'Unknown registrar',
+        created: 'Unknown',
+        expires: 'Unknown',
+        status: 'unknown',
+        nameservers: ['Unknown'],
+        email: 'Unknown',
+        source: 'local',
+      };
+    }
+
+    if (this.records[domain]) {
+      return { ...this.records[domain], domain, source: 'local' };
+    }
+
+    return {
+      domain,
+      registrar: 'Generic Registrar',
+      created: '2019-01-01',
+      expires: '2026-01-01',
+      status: 'active',
+      nameservers: [`ns1.${domain}`, `ns2.${domain}`],
+      email: `admin@${domain}`,
+      source: 'local',
+    };
+  },
+
+  async getWhoisAsync(query) {
+    const domain = domainService.extractDomain(query);
+    if (!domain || !domainService.isDomain(domain)) {
+      return this.getWhois(query);
+    }
+
+    // Return local record immediately if available.
+    if (this.records[domain]) return { ...this.records[domain], domain, source: 'local' };
+
+    // Try RDAP lookup (best-effort). If it fails (CORS/network), fall back to generic record.
+    try {
+      const url = `https://rdap.org/domain/${domain}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('RDAP fetch failed');
+      const data = await res.json();
+
+      const nameservers = Array.isArray(data.nameservers)
+        ? data.nameservers.map((ns) => (ns.ldhName || ns))
+        : (data.nameservers || []).map((ns) => ns.ldhName || ns);
+
+      let registrar = 'Unknown registrar';
+      if (data.entities && Array.isArray(data.entities)) {
+        const reg = data.entities.find((e) => Array.isArray(e.roles) && e.roles.includes('registrar')) || data.entities[0];
+        if (reg && reg.vcardArray && Array.isArray(reg.vcardArray[1])) {
+          const v = reg.vcardArray[1];
+          const fn = v.find((pair) => pair[0] === 'fn');
+          if (fn) registrar = fn[3];
+        }
+      }
+
+      let created = 'Unknown';
+      let expires = 'Unknown';
+      if (Array.isArray(data.events)) {
+        data.events.forEach((ev) => {
+          const action = String(ev.eventAction || '').toLowerCase();
+          if (action.includes('registration') || action === 'registration') created = ev.eventDate || created;
+          if (action.includes('expiration') || action.includes('expiry') || action === 'expiration') expires = ev.eventDate || expires;
+        });
+      }
+
+      // Attempt to find an abuse/contact email from vCard entries
+      let email = `admin@${domain}`;
+      if (data.entities && Array.isArray(data.entities)) {
+        for (const e of data.entities) {
+          if (e.vcardArray && Array.isArray(e.vcardArray[1])) {
+            for (const pair of e.vcardArray[1]) {
+              if (pair[0] === 'email') {
+                email = pair[3];
+                break;
+              }
+            }
+            if (email && email !== `admin@${domain}`) break;
+          }
+        }
+      }
+
+      return {
+        domain,
+        registrar,
+        created,
+        expires,
+        status: (data.status && data.status[0]) || 'active',
+        nameservers: nameservers.length ? nameservers : [`ns1.${domain}`, `ns2.${domain}`],
+        email,
+        source: 'rdap',
+      };
+    } catch (err) {
+      return this.getWhois(query);
+    }
+  },
+
+  formatWhois(whois) {
+    const nameservers = Array.isArray(whois.nameservers) ? whois.nameservers.join(', ') : String(whois.nameservers);
+    return `
+      <div class="result-card">
+        <div class="result-head">
+          <h3>WHOIS details</h3>
+          <span class="severity-pill badge-safe">${String(whois.status || 'unknown').toUpperCase()}</span>
+        </div>
+        <p><strong>Domain:</strong> ${whois.domain}</p>
+        <p><strong>Registrar:</strong> ${whois.registrar}</p>
+        <p><strong>Created:</strong> ${formatDate(whois.created)}</p>
+        <p><strong>Expires:</strong> ${formatDate(whois.expires)}</p>
+        <p><strong>Abuse contact:</strong> ${whois.email}</p>
+        <p><strong>Name servers:</strong> ${nameservers}</p>
+        <p><em>Source: ${whois.source || 'local'}</em></p>
+      </div>
+    `;
+  },
+};
+
+const apiService = {
+  async fetchBreaches(query) {
+    // Simulate a small delay for UX parity with the sample data
+    await new Promise((r) => setTimeout(r, 150));
+    const cleaned = domainService.cleanQuery(query);
+    const domain = domainService.extractDomain(cleaned);
+    const matches = breachService.search(cleaned);
+    // Try async WHOIS (RDAP) with local fallback
+    const whois = await whoisService.getWhoisAsync(cleaned).catch(() => whoisService.getWhois(cleaned));
+
+    const ipInfo = await resolveIpAddress(cleaned);
+
+    return {
+      original: query,
+      cleaned,
+      query: domainService.normalize(cleaned),
+      type: domainService.describe(cleaned),
+      domain,
+      matches,
+      whois,
+      ipInfo,
+    };
+  },
+};
+
+function getFilteredBreaches() {
+  return breachService.getFiltered();
+}
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(historyKey) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(query) {
+  const history = getHistory().filter((item) => item !== query);
+  history.unshift(query);
+  const trimmed = history.slice(0, 5);
+  localStorage.setItem(historyKey, JSON.stringify(trimmed));
+}
+
+function renderSampleTargets() {
+  sampleTags.innerHTML = '';
+  sampleTargets.forEach((item) => {
+    const button = document.createElement('button');
+    button.className = 'tag';
+    button.type = 'button';
+    button.textContent = item.label;
+    button.addEventListener('click', () => {
+      queryInput.value = item.query;
+      searchBreaches(item.query);
+    });
+    sampleTags.appendChild(button);
+  });
+}
+
+function renderHistory() {
+  const history = getHistory();
+  if (!history.length) {
+    historyList.innerHTML = '<li>No recent lookups yet.</li>';
+    return;
+  }
+
+  historyList.innerHTML = history
+    .map((item) => `<li><button class="history-item" type="button" data-query="${item}">${item}</button></li>`)
+    .join('');
+}
+
+function renderInsights() {
+  const summary = getFilteredBreaches();
+  insightGrid.innerHTML = summary
+    .slice(0, 3)
+    .map((breach) => `
+      <article class="insight-card">
+        <h3>${breach.name}</h3>
+        <p>${breach.recommendation}</p>
+        <p><strong>Source:</strong> ${breach.source}</p>
+      </article>
+    `)
+    .join('');
+}
+
+function renderIpCard(response) {
+  const ipInfo = response.ipInfo || { domain: response.domain || 'Unknown', ipAddress: 'N/A', source: 'local' };
+  return `
+    <article class="result-card">
+      <div class="result-head">
+        <h3>Network details</h3>
+        <span class="severity-pill badge-safe">IP lookup</span>
+      </div>
+      <p><strong>Domain:</strong> ${ipInfo.domain}</p>
+      <p><strong>Resolved IP address:</strong> ${ipInfo.ipAddress}</p>
+      <p><em>Source: ${ipInfo.source === 'dns' ? 'public DNS lookup' : 'local fallback'}</em></p>
+    </article>
+  `;
+}
+
+function renderDebugCard(response) {
+  return `
+    <article class="result-card">
+      <div class="result-head">
+        <h3>Lookup details</h3>
+        <span class="severity-pill badge-warning">${response.type}</span>
+      </div>
+      <p><strong>Original input:</strong> ${response.original}</p>
+      <p><strong>Cleaned query:</strong> ${response.cleaned}</p>
+      <p><strong>Resolved domain:</strong> ${response.domain || 'Unknown'}</p>
+      <p><strong>Resolved IP address:</strong> ${response.ipInfo?.ipAddress || 'N/A'}</p>
+      <p><strong>Query key:</strong> ${response.query}</p>
+    </article>
+  `;
+}
+
+function renderBreaches() {
+  const filtered = getFilteredBreaches();
+  breachCount.textContent = breaches.length;
+  exposedCount.textContent = breaches.reduce((sum, breach) => sum + breach.accounts, 0).toLocaleString();
+
+  if (!filtered.length) {
+    breachGrid.innerHTML = '<article class="breach-card"><h3>No incidents match that filter.</h3><p>Try a broader severity or data-type selection.</p></article>';
+    return;
+  }
+
+  breachGrid.innerHTML = filtered
+    .map((breach) => `
+      <article class="breach-card">
+        <div class="result-head">
+          <h3>${breach.name}</h3>
+          <span class="severity-pill ${getSeverityClass(breach.severity)}">${breach.severity}</span>
+        </div>
+        <p><strong>Domain:</strong> ${breach.domain}</p>
+        <p><strong>Leaked:</strong> ${formatDate(breach.date)}</p>
+        <p><strong>Accounts:</strong> ${breach.accounts.toLocaleString()}</p>
+        <p><strong>Source:</strong> ${breach.source}</p>
+        <div class="result-tags">
+          ${breach.dataTypes.map((dataType) => `<span>${dataType}</span>`).join('')}
+        </div>
+      </article>
+    `)
+    .join('');
+
+  renderInsights();
+}
+
+function updateSignal() {
+  const filtered = getFilteredBreaches();
+  const highestSeverity = filtered.reduce((best, breach) => {
+    const order = { Low: 1, Medium: 2, High: 3, Critical: 4 };
+    return order[breach.severity] > order[best] ? breach.severity : best;
+  }, 'Low');
+
+  riskValue.textContent = highestSeverity;
+  riskSubtext.textContent = currentQuery
+    ? `Search context: ${currentQuery}`
+    : `Tracking ${filtered.length} public incidents in the current view`;
+}
+
+async function searchBreaches(query) {
+  const normalized = domainService.normalize(query);
+  currentQuery = normalized;
+
+  if (!normalized) {
+    resultArea.innerHTML = '<div class="result-card"><h3>Enter a search term</h3><p>Try an email address, username, or domain to begin.</p></div>';
+    lastSearch.textContent = 'No lookup performed yet.';
+    updateSignal();
+    return;
+  }
+
+  resultArea.innerHTML = '<div class="result-card"><h3>Checking leak signal...</h3><p>Querying domain and API services for matching breach information.</p></div>';
+
+  const response = await apiService.fetchBreaches(query);
+  saveHistory(response.query);
+  renderHistory();
+
+  const queryLabel = response.type === 'Email' ? 'Email address' : response.type === 'Domain' ? 'Domain' : 'Lookup term';
+  const matches = response.matches;
+  const debugCard = renderDebugCard(response);
+  const ipCard = renderIpCard(response);
+  const whoisCard = whoisService.formatWhois(response.whois);
+
+  lastSearch.textContent = `Last lookup (${response.type}): ${query}`;
+
+  if (matches.length) {
+    resultArea.innerHTML = debugCard + ipCard + whoisCard + matches
+      .map((breach) => `
+        <article class="result-card">
+          <div class="result-head">
+            <h3>${breach.name}</h3>
+            <span class="severity-pill ${getSeverityClass(breach.severity)}">${breach.severity}</span>
+          </div>
+          <p>${queryLabel} ${query} appears in a breach tied to ${breach.domain}.</p>
+          <p><strong>Signal:</strong> ${breach.summary}</p>
+          <p><strong>Leaked:</strong> ${formatDate(breach.date)} with ${breach.accounts.toLocaleString()} exposed accounts.</p>
+          <div class="result-tags">
+            ${breach.dataTypes.map((dataType) => `<span>${dataType}</span>`).join('')}
+          </div>
+          <div class="result-badge badge-danger">Pwned</div>
+        </article>
+      `)
+      .join('');
+  } else {
+    resultArea.innerHTML = debugCard + ipCard + whoisCard + `
+      <article class="result-card">
+        <h3>No breach match found</h3>
+        <p>Nothing matched that term in the sample intelligence set.</p>
+        <div class="result-badge badge-safe">Safe in sample set</div>
+      </article>
+    `;
+  }
+
+  updateSignal();
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  searchBreaches(queryInput.value);
+});
+
+severityFilter.addEventListener('change', (event) => {
+  state.severity = event.target.value;
+  renderBreaches();
+  updateSignal();
+});
+
+typeFilter.addEventListener('change', (event) => {
+  state.type = event.target.value;
+  renderBreaches();
+  updateSignal();
+});
+
+historyList.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-query]');
+  if (!button) return;
+  queryInput.value = button.dataset.query;
+  searchBreaches(button.dataset.query);
+});
+
+renderSampleTargets();
+renderHistory();
+renderBreaches();
+updateSignal();
+searchBreaches('acme.com');
+
+    </script>
+  </body>
+</html>
